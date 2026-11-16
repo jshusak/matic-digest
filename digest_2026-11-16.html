@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matic Digest — November 16, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #F3F2EF;
+      --surface:   #ffffff;
+      --ink:       #0f0f0f;
+      --ink-2:     rgba(15,15,15,0.6);
+      --ink-3:     rgba(15,15,15,0.35);
+      --rule:      #E0DDD8;
+      --shadow:    0 1px 2px rgba(0,0,0,.06), 0 0 0 1px rgba(0,0,0,.05);
+      --shadow-up: 0 8px 40px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.05);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: var(--ink);
+      padding: 40px 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.1px;
+    }
+    .brand p {
+      font-size: 11px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 4px;
+      letter-spacing: 0.3px;
+    }
+    .header-stats {
+      display: flex;
+      gap: 40px;
+      align-items: flex-end;
+    }
+    .stat { text-align: right; }
+    .stat-value {
+      font-size: 36px;
+      font-weight: 300;
+      color: #fff;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 9px;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-top: 5px;
+    }
+    .stat-divider {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ── Nav ── */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 56px;
+      display: flex;
+      align-items: stretch;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-links { display: flex; align-items: stretch; }
+    .site-nav a {
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      height: 48px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-3);
+      text-decoration: none;
+      white-space: nowrap;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      border-bottom: 2px solid transparent;
+      transition: color .15s, border-color .15s;
+    }
+    .site-nav a:first-child { padding-left: 0; }
+    .site-nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .nav-action {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      padding-left: 32px;
+    }
+    .notebook-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 2px;
+      font-size: 10px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      transition: opacity .15s;
+    }
+    .notebook-btn:hover { opacity: 0.75; }
+
+    /* ── Main ── */
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 72px 56px 96px;
+    }
+
+    /* ── Section ── */
+    section { margin-bottom: 96px; }
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 3px solid var(--accent, #111);
+      padding-top: 22px;
+      margin-bottom: 32px;
+    }
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+    .section-num {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--accent, rgba(15,15,15,0.3));
+    }
+    .section-meta {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* ── Grid ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: box-shadow .25s, transform .25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      box-shadow: var(--shadow-up);
+      transform: translateY(-3px);
+    }
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-img-accent {
+      height: 4px;
+      width: 100%;
+    }
+    .card-body {
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+    .source {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--ink-3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .timestamp {
+      font-size: 9px;
+      font-weight: 400;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--ink-3);
+      flex-shrink: 0;
+    }
+    .headline {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--ink);
+      letter-spacing: -0.1px;
+    }
+    .summary {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--ink-2);
+    }
+    .meta-block {
+      background: rgba(0,0,0,.02);
+      border-left: 2px solid var(--accent, #ddd);
+      padding: 13px 15px;
+      border-radius: 0 2px 2px 0;
+    }
+    .meta-label {
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--accent, #999);
+      margin-bottom: 7px;
+    }
+    .meta-text {
+      font-size: 12px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+    .talking-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .talking-points li {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      padding-left: 14px;
+      position: relative;
+    }
+    .talking-points li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent, #ccc);
+    }
+    .read-more {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      transition: gap .2s;
+    }
+    .read-more:hover { gap: 10px; }
+
+    /* ── On Our Radar ── */
+    .radar-section {
+      margin-bottom: 80px;
+      padding: 36px 40px;
+      background: var(--surface);
+      border-radius: 4px;
+      border-left: 4px solid #d97706;
+      box-shadow: var(--shadow);
+    }
+    .radar-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .radar-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+    .radar-meta {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .radar-card {
+      background: var(--bg);
+      border-radius: 3px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid var(--rule);
+    }
+    .radar-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .account-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+    }
+    .account-badge {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .badge-prospect {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .badge-client {
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .radar-article-headline {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      letter-spacing: -0.1px;
+    }
+    .radar-article-source {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--ink-3);
+    }
+    .radar-summary {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-2);
+    }
+    .radar-meta-block {
+      background: rgba(217,119,6,0.06);
+      border-left: 2px solid #d97706;
+      padding: 12px 14px;
+      border-radius: 0 2px 2px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .radar-meta-block.client-block {
+      background: rgba(22,163,74,0.06);
+      border-left-color: #16a34a;
+    }
+    .radar-meta-label {
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: #d97706;
+    }
+    .radar-meta-block.client-block .radar-meta-label {
+      color: #16a34a;
+    }
+    .radar-meta-text {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+    .email-block {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .email-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .copy-email-btn {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: opacity .15s;
+    }
+    .copy-email-btn:hover { opacity: 0.7; }
+    .email-subject {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .email-body {
+      font-size: 12px;
+      line-height: 1.75;
+      color: var(--ink-2);
+      white-space: pre-wrap;
+    }
+    @media (max-width: 1024px) {
+      .radar-grid { grid-template-columns: 1fr; }
+      .radar-section { padding: 28px 28px; }
+    }
+    @media (max-width: 640px) {
+      .radar-section { padding: 20px 16px; margin-bottom: 48px; }
+      .radar-title { font-size: 18px; }
+    }
+
+    /* ── Empty card ── */
+    .empty-card {
+      grid-column: 1 / -1;
+      background: transparent;
+      box-shadow: none;
+      border: 1px dashed var(--rule);
+    }
+    .empty-card:hover {
+      box-shadow: none;
+      transform: none;
+    }
+    .empty-msg {
+      font-size: 13px;
+      color: var(--ink-3);
+      padding: 32px 22px;
+      font-style: italic;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      border-top: 1px solid var(--rule);
+      padding: 32px 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+    }
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .footer-logo {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .footer-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--rule);
+    }
+    .footer-tagline {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+    .footer-meta {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    /* ── Tablet (2 columns) ── */
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .site-header {
+        padding: 32px 32px;
+      }
+      .stat-value {
+        font-size: 28px;
+      }
+      main {
+        padding: 56px 32px 72px;
+      }
+      .site-nav {
+        padding: 0 32px;
+      }
+      .site-nav a:first-child {
+        padding-left: 16px;
+      }
+      .site-footer {
+        padding: 28px 32px;
+      }
+    }
+
+    /* ── Mobile (1 column) ── */
+    @media (max-width: 640px) {
+      .site-header {
+        padding: 24px 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+      .header-stats {
+        width: 100%;
+        gap: 0;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .stat {
+        text-align: left;
+        flex: 1;
+      }
+      .stat-value {
+        font-size: 26px;
+        letter-spacing: -1px;
+      }
+      .stat-divider {
+        display: none;
+      }
+      .site-nav {
+        padding: 0 16px;
+      }
+      .site-nav a {
+        padding: 0 10px;
+        font-size: 9px;
+        height: 44px;
+      }
+      .site-nav a:first-child {
+        padding-left: 0;
+      }
+      .nav-action {
+        padding-left: 12px;
+      }
+      .notebook-btn .btn-label {
+        display: none;
+      }
+      .notebook-btn {
+        font-size: 14px;
+        padding: 8px 10px;
+        letter-spacing: 0;
+      }
+      main {
+        padding: 32px 16px 56px;
+      }
+      .section-header {
+        flex-direction: column;
+        gap: 4px;
+      }
+      .section-title {
+        font-size: 22px;
+        letter-spacing: -0.4px;
+      }
+      .section-meta {
+        font-size: 10px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .card-img {
+        height: 180px;
+      }
+      .card-body {
+        padding: 16px 16px 20px;
+        gap: 12px;
+      }
+      .headline {
+        font-size: 15px;
+      }
+      .summary {
+        font-size: 13px;
+      }
+      .meta-text {
+        font-size: 12px;
+      }
+      .talking-points li {
+        font-size: 12px;
+      }
+      .site-footer {
+        padding: 24px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .footer-left {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .footer-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <h1>Matic Digest</h1>
+    <p>Week of November 16, 2026 · Industry Intelligence · Internal</p>
+  </div>
+  <div class="header-stats">
+    <div class="stat">
+      <div class="stat-value">24</div>
+      <div class="stat-label">Articles</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-value">6</div>
+      <div class="stat-label">Industries</div>
+    </div>
+  </div>
+</header>
+
+<nav class="site-nav">
+  <div class="nav-links">
+    <a href="#renewable-energy">Renewable Energy</a>
+<a href="#health-and-wellness">Health & Wellness</a>
+<a href="#marketing-tech">Marketing Tech</a>
+<a href="#tourism">Tourism</a>
+<a href="#fintech">Fintech</a>
+<a href="#artificial-intelligence">Artificial Intelligence</a>
+
+  </div>
+  <div class="nav-action">
+    <button class="notebook-btn" onclick="copyURLs(this)">↗<span class="btn-label"> Copy URLs for NotebookLM</span></button>
+  </div>
+</nav>
+
+<main>
+  
+        <div class="radar-section">
+          <div class="radar-header">
+            <div class="radar-title">🎯 On Our Radar</div>
+            <div class="radar-meta">1 account in the news this week</div>
+          </div>
+          <div class="radar-grid">
+            <div class="radar-card">
+              <div class="radar-card-top">
+                <div class="account-name">Nextpower</div>
+                <span class="account-badge badge-client">Client</span>
+              </div>
+              <div>
+                <div class="radar-article-source">Fortune · 2d ago</div>
+                <div class="radar-article-headline">The future of U.S. renewable energy rests on Nextpower—the backbone of the growing solar sector</div>
+              </div>
+              <div class="radar-summary">Fortune published a major feature positioning Nextpower as the backbone of U.S. solar growth, highlighting their recent rebrand and aggressive acquisition strategy (13 in five years). This is substantive third-party validation of their market leadership and strategic positioning.</div>
+              <div class="radar-meta-block">
+                <div class="radar-meta-label">Strategic angle</div>
+                <div class="radar-meta-text">This signals Nextpower is scaling aggressively and gaining mainstream visibility—they're likely now managing a more complex, acquisitive corporate identity. They may need help translating this growth narrative across newly integrated companies, clarifying their evolved positioning post-rebrand, or unifying messaging across their expanded portfolio.</div>
+              </div>
+              
+                <div class="radar-meta-block client-block">
+                  <div class="radar-meta-label">Relationship talking point</div>
+                  <div class="radar-meta-text">Fortune just made the case that Nextpower *is* the story in solar. That rebrand you built for them is working—now they're managing a much bigger identity. With 13 acquisitions, they probably have integration, culture, and messaging challenges across those companies. Worth checking in on how the rebrand is tracking with the M&A portfolio and whether there's an opportunity to help them tell that unified growth story.</div>
+                </div>
+            </div></div>
+        </div>
+  
+        <section id="renewable-energy" style="--accent:#16a34a;">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-num">01</span>Renewable Energy
+            </div>
+            <div class="section-meta">4 articles this week</div>
+          </div>
+          <div class="grid">
+                <div class="card" style="--accent:#16a34a;">
+                  <img class="card-img" src="https://www.naturalnews.com/wp-content/uploads/sites/91/2026/11/epa-solar-project-legal-challenge-6442-59557311-original.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Naturalnews.com<span class="timestamp">Nov 09</span></div>
+                    <div class="headline">EPA Cancellation of Billion-Dollar Solar Project Draws Legal Challenge</div>
+                    <div class="summary">A federal judge ruled that the Trump administration illegally terminated the $7 billion Solar for All program, which aimed to bring solar access to over 900,000 low-income households. The decision signals ongoing legal and political volatility around federal renewable energy funding—a critical backdrop for companies operating in the distributed solar space.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters because it surfaces both regulatory uncertainty and a massive addressable market in community solar and low-income solar adoption. For Growth & Marketing Ops, it's a signal about how to position around policy volatility and emerging customer segments. For Brand & Creative, it's a cue about whether messaging should lead with social impact or just get practical about what's actually fundable right now.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The real story here isn't the lawsuit—it's that there's $7 billion on the table for solar expansion and nobody quite knows who gets to build it. That's either chaos or opportunity depending on how you're positioned.</li><li>If your solar company operates in low-income markets or depends on federal programs, you probably need a clearer public narrative about what happens when administrations change. That's a Brand & Creative conversation worth having.</li><li>Worth asking: are you built to weather policy swings, or are you built to ride them? Because the answer changes everything about how you message, who you hire, and what you're really selling.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#16a34a;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Solar for All ruling—what it means for your positioning', 'art-email-0')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Solar for All ruling—what it means for your positioning</div>
+                      <div class="email-body" id="art-email-0">Hey [First Name], saw the Rhode Island ruling on Solar for All come through. Beyond the legal chess, it's a pretty stark reminder that federal solar programs are real money with real traction—but they're also political ping-pong balls.
+
+If your company has exposure to low-income solar or federal funding mechanisms, the question isn't whether policy will shift. It's whether your brand story and customer messaging can hold up when it does. Right now, a lot of solar companies are caught between mission messaging and the practical reality of a changing landscape.
+
+Worth a conversation about whether your positioning is flexible enough. Let me know if you want to grab coffee and talk through it.</div>
+                    </div>
+
+                    <a href="https://www.naturalnews.com/2026-11-09-epa-cancellation-solar-project-draws-legal-challenge.html" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#16a34a;">
+                  <img class="card-img" src="https://www.bgr.com/img/gallery/who-makes-tesla-batteries-and-where-are-they-produced/l-intro-1794301950.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">BGR<span class="timestamp">2d ago</span></div>
+                    <div class="headline">Who Makes Tesla Batteries, And Where Are They Produced?</div>
+                    <div class="summary">Tesla's battery supply chain spans multiple manufacturers globally—Panasonic, LG Energy Solution, CATL, and others—reflecting a shift toward distributed production and reduced single-supplier dependency. This matters because it shows how even vertically integrated EV makers are still reliant on specialized battery manufacturers, reshaping where and how the energy storage market actually gets built.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This signals a fragmented, complex supply ecosystem that most renewable energy and EV companies haven't communicated clearly to their markets. Growth & Marketing Ops is the obvious play—these companies need help mapping and messaging their supply chain stories to buyers and investors who increasingly care about sourcing and resilience. But there's also a Brand & Creative angle: as battery manufacturing becomes a competitive differentiator, companies need a clearer narrative around their supplier relationships and production footprint.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>It's fascinating how much of the EV battery story is still invisible to customers. Most people think Tesla makes their own batteries, but the reality is messier and more interesting—and that gap between perception and fact is exactly where messaging fails.</li><li>If your company is a battery supplier or EV manufacturer, you're probably not telling the story of your supply chain at all. That's a Growth & Marketing Ops opportunity—there's real competitive advantage in being transparent about where things come from and why it matters.</li><li>The flip side: as supply chain becomes a risk story (geopolitical, regulatory, materials scarcity), which renewable energy players are actually positioning themselves as the safer, more resilient choice? Almost none of them, yet.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#16a34a;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Battery supply chains are becoming the story', 'art-email-1')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Battery supply chains are becoming the story</div>
+                      <div class="email-body" id="art-email-1">Hi [First Name],
+
+I read that Tesla sources batteries from at least four different manufacturers across multiple regions—a deliberate strategy to avoid dependency on any single supplier. It got me thinking about how little the renewable energy industry actually talks about supply chain as a competitive advantage or risk factor.
+
+Most companies in your space treat manufacturing partnerships as background noise. But as regulations tighten and buyers get smarter about resilience, that narrative gap feels like it's about to matter a lot more.
+
+Worth a quick conversation about how your company positions itself on this?</div>
+                    </div>
+
+                    <a href="https://www.bgr.com/2311832/tesla-batteries-who-makes-them-where-are-they-produced/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#16a34a;">
+                  <div class="card-img-accent" style="background:#16a34a;"></div>
+                  <div class="card-body">
+                    <div class="source">The Atlantic<span class="timestamp">Nov 09</span></div>
+                    <div class="headline">If It Can Power a Car, Why Not a Data Center?</div>
+                    <div class="summary">Used EV batteries that no longer hold enough charge for cars are finding a second life powering data centers and grid storage. This creates a massive new market for battery recycling and energy storage—one that's reshaping how the renewable energy industry thinks about lifecycle value and circular economy.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This is directly relevant for renewable energy companies building storage solutions or positioning themselves in the circular economy space. Growth & Marketing Ops is the immediate play—clients need to understand and communicate this shift in market positioning. But Brand & Creative matters too if a client's story hinges on sustainability and lifecycle thinking rather than just generation.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The EV battery story is about to get a lot bigger. Used batteries used to be a disposal problem. Now they're an asset class. Any renewable energy client in storage should be thinking about how this changes their pitch.</li><li>There's a messaging opportunity here: if your client builds storage or grid solutions, they're not just selling energy management anymore—they're part of a closed-loop system. That's a different story to tell, and it matters to how they position themselves against competitors.</li><li>The question nobody's asking yet: as this market matures, will the narrative around 'second-life batteries' become a selling point or a liability? Does admitting your storage system runs on used materials help or hurt your credibility?</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#16a34a;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Second-life batteries are becoming a business', 'art-email-2')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Second-life batteries are becoming a business</div>
+                      <div class="email-body" id="art-email-2">Hey [First Name], I read something in The Atlantic about used EV batteries powering data centers now instead of ending up in landfills. It's not just environmental theater—there's real economics here. Wondering if this shifts how you're thinking about storage or positioning your circular economy story. Worth a conversation about whether this changes how you're talking to customers?</div>
+                    </div>
+
+                    <a href="https://www.theatlantic.com/science/2026/11/electric-vehicle-battery-reuse/689326/?utm_source=feed" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#16a34a;">
+                  <img class="card-img" src="https://assets.newatlas.com/dims4/default/b60ea7e/2147483647/strip/true/crop/5760x3024+0+409/resize/1200x630!/quality/90/?url=https%3A%2F%2Fnewatlas-brightspot.s3.ap-southeast-2.amazonaws.com%2F44%2Fa4%2Fb42e00f54fec8bf3c5afd787c190%2Fdesert-experience-f4films-10.jpg&na.image_optimisation=0" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">New Atlas<span class="timestamp">3d ago</span></div>
+                    <div class="headline">5-minute solar charging station auto refills EVs using robots</div>
+                    <div class="summary">BYD unveiled a solar-powered EV charging station with onboard battery storage, megawatt-scale fast charging, and a robotic arm that automatically connects vehicles—collapsing the refueling experience into five minutes. It's a direct signal that renewable energy infrastructure is moving toward integrated, autonomous systems that compete directly with legacy fuel station models.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters because it shows the market shifting from 'charging point as utility' to 'charging point as experience and brand.' Our Growth & Marketing Ops team should flag this for clients—the narrative around EV infrastructure is changing fast, and whoever owns the story of frictionless renewable energy wins the customer. Brand & Creative becomes critical here too: clients need to decide if they're playing the efficiency game or the experience game, and that choice reshapes everything they communicate.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>What strikes me is that BYD didn't just build a faster charger—they built a system that feels like a destination, not a grudge purchase. If you're in renewable energy, that's the bar now.</li><li>Here's the design question underneath: does your brand story live at the product level, or are you thinking about the entire ecosystem your customers interact with? Because infrastructure plays are shifting that dynamic fast.</li><li>The automation angle is worth sitting with—if charging becomes invisible and instant, what's the actual competitive advantage for a renewable energy company? It's not speed anymore. It's trust, reliability, and narrative.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#16a34a;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'What BYD's robot charger says about your brand', 'art-email-3')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: What BYD's robot charger says about your brand</div>
+                      <div class="email-body" id="art-email-3">Hey [First Name]—did you see what BYD just dropped? A solar charging station that's part battery farm, part automated fueling experience. Five minutes, no human interaction, fully renewable. Worth paying attention to because it signals what customers are starting to expect from renewable energy infrastructure: not just efficiency, but a completely reimagined experience. I'm curious whether you're thinking about how that shifts your positioning—or if it's already on your radar. Worth a quick conversation either way.</div>
+                    </div>
+
+                    <a href="https://newatlas.com/automotive/byd-solar-robot-flash-charging-station-abu-dhabi/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div></div>
+        </section>
+        <section id="health-and-wellness" style="--accent:#2563eb;">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-num">02</span>Health & Wellness
+            </div>
+            <div class="section-meta">4 articles this week</div>
+          </div>
+          <div class="grid">
+                <div class="card" style="--accent:#2563eb;">
+                  <img class="card-img" src="https://images-prod.dazeddigital.com/1190/0-0-1190-793/azure/dazed-prod/1450/9/1459208.png" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Dazed<span class="timestamp">4d ago</span></div>
+                    <div class="headline">The wellness industry wants to sell you your attention back</div>
+                    <div class="summary">The wellness industry is monetizing attention management—selling products and services that promise to help people disconnect, reduce screen time, and optimize their sleep and stress levels. It's a trend that reveals how wellness brands are capitalizing on digital fatigue and the anxiety around constant connectivity.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for Health & Wellness clients because it shows a fundamental shift in how wellness is being positioned: not just as physical health, but as a lifestyle philosophy around reclaiming control. Brand & Creative is most relevant here—the narrative around 'unreachability' and 'low tox' living is becoming a category identity, which means clients need to understand whether they're playing in this space and how they differentiate. Experience Design matters too, since apps and products built around behavior change (earning screen time through walking) require thoughtful interaction design that actually reinforces the wellness promise, not undermine it.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The irony is delicious: we're using apps and tech to help us use less tech. That tension is real for any wellness brand trying to build digital products right now—how do you sell digital wellness without looking like you're just selling the same addiction with better branding?</li><li>If you're building a wellness app or product, this signals something important: users aren't just looking for features anymore, they want permission to opt out. That's a design and messaging challenge—how do you help people feel like they're gaining control, not just getting another notification?</li><li>Five years ago, wellness was about optimization and biohacking everything. Now it's about being unreachable. What happens to your brand positioning when the culture shifts again? Are you built on a trend, or on something that actually matters to your audience?</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#2563eb;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Wellness selling us disconnection now', 'art-email-4')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Wellness selling us disconnection now</div>
+                      <div class="email-body" id="art-email-4">Hi [First Name],
+
+There's something happening in wellness marketing right now worth paying attention to: the industry is pivoting from 'optimize everything' to 'earn the right to be unreachable.' Apps that make you walk to unlock screen time, anti-blue light supplements, low-tox routines—it's all framed around reclaiming control and reducing noise.
+
+The question for [Company] is whether this shift changes how you position what you're actually selling. Are you chasing this trend, or is there something deeper here about what your audience really needs right now?
+
+Would be curious what you're seeing from your side.</div>
+                    </div>
+
+                    <a href="https://www.dazeddigital.com/beauty/article/71331/1/latest-wellness-flex-low-screen-time-industry-apps-brick-brainstacking?utm_source=Link&utm_medium=Link&utm_campaign=RSSFeed&utm_term=the-wellness-industry-wants-to-sell-you-your-attention-back" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#2563eb;">
+                  <img class="card-img" src="https://www.naturalnews.com/wp-content/uploads/sites/91/2026/11/Fraud-Phishing-Steal-Hacker-Scam-Thief-Email.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Naturalnews.com<span class="timestamp">Nov 09</span></div>
+                    <div class="headline">Feds say AI fraud ring faked CEO voices to steal $129 million from hospitals and banks</div>
+                    <div class="summary">A fraud ring used AI-generated voice clones to impersonate CEOs and lawyers, stealing $129 million from hospitals, banks, and other organizations between 2024 and 2026. The scheme exposes a critical vulnerability in how health systems authenticate high-stakes financial requests and manage internal security protocols.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters most to Software & Technology and Experience Design teams. Health systems need to rethink how they verify identity in digital workflows—especially around financial transactions and sensitive requests. It's also a Brand & Creative conversation: how do hospitals talk about trust and security to employees and patients when AI-generated impersonation is now a real threat?</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>What's your team's protocol when a 'CEO' requests a wire transfer? Most health systems still rely on voice or email, which just became obsolete. That's worth a real audit.</li><li>Your patient-facing experience is built on trust, but your internal systems might be more vulnerable than you think. We could map the actual friction points in your verification workflows—where are employees most likely to get fooled?</li><li>This isn't a one-time criminal exploit. It's a preview of what your security posture needs to handle. Are you prepared to redesign how your organization authenticates urgent requests across all channels?</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#2563eb;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Hospitals hit by $129M AI voice fraud ring', 'art-email-5')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Hospitals hit by $129M AI voice fraud ring</div>
+                      <div class="email-body" id="art-email-5">Hi [First Name],
+
+You probably saw the news about the fraud ring using AI voice clones to steal from hospitals. It's a stark reminder that your security protocols are only as strong as your weakest verification step—and most health systems still rely on voice and email for major financial requests.
+
+We've been thinking about how this changes the design of internal workflows. Your employees need a faster way to verify identity without slowing down legitimate urgent requests. Have you mapped where your team is most vulnerable to this kind of social engineering?
+
+Would be worth 20 minutes to talk through what this surfaces for your operation.</div>
+                    </div>
+
+                    <a href="https://www.naturalnews.com/2026-11-09-ai-fraud-ring-ceo-steal-hospitals.html" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#2563eb;">
+                  <img class="card-img" src="https://cdn.nextgov.com/media/img/cd/2026/11/10/GettyImages_2304487207/open-graph.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Nextgov<span class="timestamp">6d ago</span></div>
+                    <div class="headline">Democratic Congress likely to scrutinize Medicaid work requirements, Medicare AI test</div>
+                    <div class="summary">Democrats are preparing to challenge Medicaid work requirements and scrutinize AI implementations in Medicare, signaling a major policy shift that could reshape how health programs operate. This matters because it directly affects the regulatory landscape and technology choices for any organization touching Medicaid or Medicare—from payers to providers to health tech companies.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This is a Software & Technology and Growth & Marketing Ops story. If your clients operate in the Medicaid/Medicare space, their tech roadmaps and go-to-market strategies just became dependent on regulatory unpredictability. AI implementations that seemed locked in are now politically vulnerable. That changes what you build, how you message it, and when you launch it.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The real question isn't whether work requirements stick—it's whether health organizations are building flexibility into systems that assume policy stability. That's a conversation worth having now, not in six months when rules change.</li><li>If you're a health tech company that's been selling 'AI-powered compliance' or 'automation for Medicaid administration,' you need to rethink your messaging pretty quickly. Regulatory tailwinds just became headwinds.</li><li>This reveals something bigger: health organizations are caught between building for today's rules and tomorrow's. That gap is where smart positioning and adaptive systems architecture actually matter.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#2563eb;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Medicaid policy shift—timing question for you', 'art-email-6')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Medicaid policy shift—timing question for you</div>
+                      <div class="email-body" id="art-email-6">Hi [First Name],
+
+Saw the news this morning about Democrats moving to challenge Medicaid work requirements and AI use in Medicare. If you're building or marketing technology in that space, the regulatory ground just moved. The practical question: are your roadmaps flexible enough to handle policy uncertainty, or are you locked into assumptions that might not hold?
+
+This feels like the kind of inflection point where positioning and product strategy need to align differently. Worth a conversation?
+
+—</div>
+                    </div>
+
+                    <a href="https://www.nextgov.com/digital-government/2026/11/democratic-congress-likely-scrutinize-medicaid-work-requirements-medicare-ai-test/417157/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#2563eb;">
+                  <img class="card-img" src="https://d2eehagpk5cl65.cloudfront.net/img/q60/uploads/2026/11/11.09.26-v1.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Reason<span class="timestamp">Nov 09</span></div>
+                    <div class="headline">Break Up the Real Medical Cartel</div>
+                    <div class="summary">The Break Up Big Medicine Act proposes antitrust action against vertically integrated healthcare giants like CVS Health and UnitedHealth Group, but the article argues these companies aren't actually the root cause of affordability crisis—and breaking them up could backfire. This matters because it signals where healthcare policy is heading, and what constraints or opportunities your clients might face in the next 2-3 years.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This is fundamentally a Brand & Creative and Growth & Marketing Ops signal. Your clients need to understand how they're positioned relative to 'Big Medicine' consolidation—whether they're being acquired, competing against it, or building alternatives to it. The conversation is shifting from 'better benefits' to 'systemic critique,' and that changes how you message, where you show up, and what problems you're solving for. If your client is mid-market or independent, this is their moment to claim a different position.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The fact that Congress is even debating breaking up healthcare oligopolies tells you the narrative around 'big vs. small' is about to get louder. Your clients are going to be asked whose side they're on—and that's not a question you can dodge with neutral messaging.</li><li>This could be a real opening for Growth & Marketing Ops: if your client is positioned against vertical integration, we need to map what 'independent' actually means in their category and own that language before competitors do.</li><li>The deeper question: is your client building for a world where they're competing against giants, or are they assuming consolidation is inevitable and building their exit? Because those two futures require completely different brand strategies.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#2563eb;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Congress wants to break up Big Medicine', 'art-email-7')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Congress wants to break up Big Medicine</div>
+                      <div class="email-body" id="art-email-7">Hi [First Name],
+
+There's real momentum building around antitrust action in healthcare—Congress is specifically eyeing vertical integration as the villain. Whether or not it happens, the narrative is shifting, and that's worth paying attention to.
+
+I'm curious how [Company] is thinking about positioning relative to this. Are you leaning into 'independent' or 'differently structured'? Because if your story is about being an alternative to the big incumbents, now's the moment to get loud about it—before the category gets crowded with everyone claiming the same thing.
+
+Worth a coffee conversation?</div>
+                    </div>
+
+                    <a href="https://reason.com/2026/11/09/break-up-the-real-medical-cartel/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div></div>
+        </section>
+        <section id="marketing-tech" style="--accent:#ea580c;">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-num">03</span>Marketing Tech
+            </div>
+            <div class="section-meta">4 articles this week</div>
+          </div>
+          <div class="grid">
+                <div class="card" style="--accent:#ea580c;">
+                  <img class="card-img" src="https://digiday.com/wp-content/uploads/sites/3/2025/10/ai-workflows-digiday.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Digiday<span class="timestamp">3d ago</span></div>
+                    <div class="headline">AI is turning ad tech into a fight for the brain behind the buy</div>
+                    <div class="summary">AI is reshaping ad tech across two critical dimensions: how ads get selected and delivered, and how consumers discover products in the first place. The acceleration in M&A activity signals that players are consolidating to compete in this AI-driven landscape, making 2026 a pivotal inflection point for the industry.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for Growth & Marketing Ops and Software & Technology clients most directly. If your stack is built on traditional ad tech, you're watching your competitive advantage narrow—the platforms doing AI-native selection and delivery will outperform. Your clients need to understand whether they're adapting their martech strategy or getting left behind.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The real story isn't that AI is new to ad tech—it's that it's now determining which ads win before they even hit an audience. That changes how you think about creative, targeting, and measurement all at once.</li><li>If your platform sits in the middle of the ad tech stack, consolidation is coming for you. Worth asking: are you building defensible AI capabilities, or are you positioning to be acquired by someone who is?</li><li>The consumer side of this is underrated. If AI is changing how people discover and buy products, your content strategy and product taxonomy need to work *with* those discovery patterns, not against them.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#ea580c;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'AI is rewriting the rules in ad tech', 'art-email-8')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: AI is rewriting the rules in ad tech</div>
+                      <div class="email-body" id="art-email-8">Hi [First Name],
+
+Saw the piece on how AI is bifurcating ad tech—splitting between how ads get selected and how consumers discover products. It's the kind of shift that sounds abstract until you realize it means your current playbook for targeting and creative might be optimized for yesterday's algorithm.
+
+My question: how much of your platform strategy accounts for the fact that discovery patterns are shifting faster than most teams can adapt to? Worth a conversation if you're thinking through that.
+
+Free for coffee next week?</div>
+                    </div>
+
+                    <a href="http://digiday.com/media-buying/ai-is-turning-ad-tech-into-a-fight-for-the-brain-behind-the-buy/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#ea580c;">
+                  <img class="card-img" src="https://cdn.searchenginejournal.com/wp-content/uploads/2026/11/jon-miller-688.png" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Search Engine Journal<span class="timestamp">6d ago</span></div>
+                    <div class="headline">Jon Miller On AI And The Future Of Marketing Automation via @sejournal, @hethr_campbell</div>
+                    <div class="summary">Jon Miller, who built Marketo and Engagio, argues that AI is forcing marketing automation platforms to evolve or become obsolete. He's specifically focused on how buying groups and legacy platform decisions are changing as marketers demand smarter, more adaptive tools.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for Growth & Marketing Ops and Software & Technology clients. Marketing automation platforms are under real pressure to modernize—which means our clients are either evaluating whether to stay put, migrate, or rebuild. If their platform choices aren't keeping pace with AI capabilities, they're making a bet on legacy tech that could hurt their competitive position in 18 months.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>It's worth asking your platform vendors directly: what are they actually doing with AI, and is it real or just marketing cover? The vagueness you hear back is probably telling.</li><li>If your MarTech stack isn't making adaptation easier—if it's actually making it harder—that's a Software & Technology conversation about whether you're locked into something that's working against you.</li><li>The buying group shift Miller mentions is huge for how you structure demand gen and pipeline. Your platform choice directly affects how you can orchestrate that complexity.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#ea580c;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Your marketing automation platform—legacy or adaptive?', 'art-email-9')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Your marketing automation platform—legacy or adaptive?</div>
+                      <div class="email-body" id="art-email-9">Jon Miller made a sharp point in a recent interview: most marketing automation platforms aren't actually helping teams adapt faster. They're doing the opposite. If you're evaluating your MarTech stack this year—or just wondering whether it's holding you back—this is worth a conversation. I'm curious whether you're seeing the same friction, and whether a platform modernization conversation makes sense right now.</div>
+                    </div>
+
+                    <a href="https://www.searchenginejournal.com/jon-miller-ai-marketing-automation/596446/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#ea580c;">
+                  <img class="card-img" src="https://deadline.com/wp-content/uploads/2026/07/maya-jama-love-island-uk-host.jpg?w=1024" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Deadline<span class="timestamp">5d ago</span></div>
+                    <div class="headline">ITV Cutting $40M From Media & Entertainment Budget Due To Weak Advertising Market</div>
+                    <div class="summary">ITV is cutting $40M in costs as advertising demand weakens in Q4, with total ad revenue expected to drop 5-10% this quarter and 2-3% for all of 2026. This signals a broader contraction in traditional media buying—the kind of market shift that forces advertisers to rethink where they're spending and how they're measuring ROI.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for Growth & Marketing Ops most directly—our clients need to understand that traditional media budgets are contracting, which means they're either shifting spend to performance channels or getting squeezed on their own ad budgets. It's also a signal for Brand & Creative: when budgets tighten, messaging and positioning become do-or-die. Clients can't afford mediocre creative anymore.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>ITV's cuts aren't just about one network—they're a canary in the coal mine for how advertiser confidence is actually moving. If you're selling B2B marketing tools, this is the moment your prospects start asking harder questions about efficiency and attribution.</li><li>When traditional media revenue drops like this, marketing teams get paranoid about their own spend. There's a real opportunity to help clients audit their marketing stack and prove what's actually working—that's Growth & Marketing Ops work.</li><li>Here's the uncomfortable question: if legacy media is contracting, are your clients actually ahead of this shift, or are they still treating their marketing like it's 2019? This could be a good moment to stress-test their channel strategy.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#ea580c;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'ITV's $40M cuts signal something bigger', 'art-email-10')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: ITV's $40M cuts signal something bigger</div>
+                      <div class="email-body" id="art-email-10">Hi [First Name],
+
+Saw ITV's cutting nearly half a billion dollars in ad spend due to weakened Q4 demand. The broader point: advertisers are getting nervous about where their money actually goes. For teams like yours, this usually means two things happen at once—budgets get tighter, but also the pressure to prove ROI goes up dramatically.
+
+It's making me curious whether you've stress-tested your marketing mix lately, or if you're still operating on assumptions from last year. Worth a conversation?
+
+[Your name]</div>
+                    </div>
+
+                    <a href="http://deadline.com/2026/11/itv-cutting-budget-weak-advertising-market-q3-results-1237220058/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#ea580c;">
+                  <img class="card-img" src="https://digiday.com/wp-content/uploads/sites/3/2025/10/amazon-google-digiday.png" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Digiday<span class="timestamp">6d ago</span></div>
+                    <div class="headline">Ad Tech Briefing: Amazon’s auction trial puts agentic advertising’s trust problem in focus</div>
+                    <div class="summary">The FTC's unsealed allegations against Amazon Ads reveal systemic issues with how the company operates its ad auction—lack of transparency, opaque bidding mechanics, and unclear data handling. For MarTech companies, it's a signal that regulators are intensifying scrutiny on the black-box nature of ad platforms, and that 'trust' is becoming a competitive differentiator, not just a compliance checkbox.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters most to Growth & Marketing Ops clients who rely on Amazon Ads or similar platforms—they're suddenly operating in a landscape where their media buying partner is under regulatory fire for the very opacity that made those platforms attractive. It also signals that Brand & Creative teams need to recalibrate how they talk about data use and transparency, because buyers are starting to care about these issues in ways they didn't before.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>Amazon's auction trial is basically exposing what everyone suspected but nobody could prove—that Big Tech ad platforms operate like closed systems where the house always wins. It's worth asking: if your clients' media spend is going into systems they fundamentally don't understand, what does that do to their trust in you?</li><li>There's a real opening here for platforms that can offer genuine transparency around how ads are bought, what data is used, and why cost-per-action lands where it does. That's not a compliance story—it's a competitive advantage story.</li><li>Three years from now, 'we know exactly how our ad dollars work' might be table stakes for mid-market buyers. The question is whether your clients are positioning themselves as the transparent alternative, or whether they're still selling on reach and scale alone.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#ea580c;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Amazon Ads trial just changed buyer expectations', 'art-email-11')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Amazon Ads trial just changed buyer expectations</div>
+                      <div class="email-body" id="art-email-11">Hey [First Name]—did you catch the unsealed FTC filing on Amazon Ads this week? The allegations around opaque bidding and data handling are starting a conversation with mid-market buyers about whether they actually understand where their media spend goes. It's the kind of regulatory pressure that tends to shift buyer behavior faster than education ever could. Quick question: are your clients asking you questions about transparency and auction mechanics, or is this still flying under the radar? Worth a conversation either way.</div>
+                    </div>
+
+                    <a href="http://digiday.com/media-buying/ad-tech-briefing-amazons-auction-trial-puts-agentic-advertisings-trust-problem-in-focus/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div></div>
+        </section>
+        <section id="tourism" style="--accent:#db2777;">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-num">04</span>Tourism
+            </div>
+            <div class="section-meta">4 articles this week</div>
+          </div>
+          <div class="grid">
+                <div class="card" style="--accent:#db2777;">
+                  <img class="card-img" src="https://skift.com/wp-content/uploads/2026/11/unnamed-42.png?resize=1024,682" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Skift<span class="timestamp">Nov 09</span></div>
+                    <div class="headline">Can Venezuela Build a Different Kind of High-End Tourism?</div>
+                    <div class="summary">Venezuela is exploring a path to high-end tourism by positioning itself as a conservation-focused destination before multinational hotel chains arrive. The opportunity hinges on political stability and security, but signals a deliberate choice to build a distinctive tourism economy rather than follow the standard playbook.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters because it's about destination positioning from the ground up — a rare chance to watch a country think strategically about its tourism identity before the market floods in. Brand & Creative is the obvious play here (how do you tell that story to the right travelers?), but Growth & Marketing Ops becomes critical once you ask how you actually reach luxury travelers who care about conservation in a market with trust issues to overcome.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>What does it actually take to rebrand a destination — not just slap a new logo on it, but shift how the entire world thinks about a place? Venezuela's bet is interesting because they're trying to do it intentionally rather than reactive.</li><li>If your tourism business is thinking about differentiation, this raises a question: are you competing on what everyone else already does, or are you building around something genuinely distinctive? Because that changes everything about messaging and who you're trying to reach.</li><li>Here's what keeps me thinking: conservation-minded luxury is trending, but can you actually build a whole destination brand around it when the fundamentals — stability, security, infrastructure — are still fragile? That's the real creative challenge.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#db2777;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Venezuela's bet on distinctive tourism', 'art-email-12')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Venezuela's bet on distinctive tourism</div>
+                      <div class="email-body" id="art-email-12">Hey [First Name],
+
+I read this Skift piece on Venezuela trying to position itself as a conservation-focused luxury destination before the big brands arrive. It got me thinking about your work — because it's really a question about destination identity and how you build preference in a skeptical market.
+
+It made me curious whether you're thinking strategically about what makes [Company/destination] genuinely different, or mostly competing in the crowded middle. Worth a conversation?</div>
+                    </div>
+
+                    <a href="https://skift.com/2026/11/09/can-venezuela-build-a-different-kind-of-high-end-tourism/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#db2777;">
+                  <img class="card-img" src="https://live-production.wcms.abc-cdn.net.au/3de0deb8f27beeb626c84d34a01db171?impolicy=wcms_watermark_news&cropH=2813&cropW=5000&xPos=0&yPos=0&width=862&height=485&imformat=generic" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">ABC News (AU)<span class="timestamp">6d ago</span></div>
+                    <div class="headline">Qantas lay-offs show tourism industry grappling with influence of AI</div>
+                    <div class="summary">Qantas announced significant lay-offs driven by operational pressures including fuel costs, pandemic recovery, and AI adoption. The piece signals a broader reckoning across tourism—where automation is reshaping workforce needs and competitive positioning, forcing established operators to rethink how they deliver value.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters because tourism operators are now forced to compete on experience and differentiation at precisely the moment they're cutting headcount. Growth & Marketing Ops becomes critical—these brands need clarity on what customers actually want when service touchpoints are being automated. Brand & Creative is equally urgent: if you're removing human interaction, your brand story has to work harder to build loyalty and justify premium pricing.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The irony here is sharp: airlines and hospitality are automating away human touchpoints just as travelers are increasingly fatigued by digital friction. There's a real customer opportunity hiding in this trend for brands willing to lean into it.</li><li>If your team is leaning into AI for cost savings, we should talk about whether your brand architecture and content strategy actually support that shift—or if you're creating a gap between what you promise and what customers experience.</li><li>The bigger question: are you automating toward efficiency, or are you automating toward irrelevance? Because one looks like a spreadsheet win and the other looks like losing to a competitor who figured out what automation should actually do.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#db2777;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'AI isn't the pressure—clarity is', 'art-email-13')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: AI isn't the pressure—clarity is</div>
+                      <div class="email-body" id="art-email-13">Hi [First Name],
+
+Saw the Qantas piece this morning. What struck me wasn't the lay-offs themselves, but that every major operator in your space is now making the same bet simultaneously—that automation solves cost, not customer needs. The gap between those two things is where brands win or lose right now.
+
+If you're thinking through how AI changes what your brand actually does and says, it's worth a quick conversation. Not about the tech itself, but about whether your positioning still holds when the human layer gets thinner.
+
+Worth 20 minutes?</div>
+                    </div>
+
+                    <a href="https://www.abc.net.au/news/2026-11-11/qantas-layoffs-tourism-ai/107368252" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#db2777;">
+                  <img class="card-img" src="https://skift.com/wp-content/uploads/2026/11/Screenshot-2026-11-09-at-10.08.57-AM-e1794248054457.png?resize=1024,683" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Skift<span class="timestamp">5d ago</span></div>
+                    <div class="headline">Visit Oslo Follows Its Viral Anti-Ad With a Horror Christmas Musical</div>
+                    <div class="summary">Visit Oslo is doubling down on its viral 'Is It Even a City?' anti-ad campaign with a horror Christmas musical sequel to drive winter hotel bookings. The strategy worked once—now they're betting the same irreverent, anti-marketing playbook can fill rooms during low season.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This is a masterclass in Brand & Creative and Growth & Marketing Ops working in lockstep. Visit Oslo proved that tourism boards don't need polished destination marketing—they need cultural moments that people actually want to share. The question for other tourism clients becomes: what's your equivalent of this? Not copying Visit Oslo, but understanding that seasonal challenges (like winter occupancy) can't be solved with better photography or longer ad spend.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>Visit Oslo basically said 'stop selling Oslo to tourists' and it worked better than selling Oslo to tourists. That's worth sitting with for a minute if you're a destination marketer.</li><li>If a client is facing seasonal dips or audience fatigue, they're probably thinking 'more reach, more budget.' This signals they should be thinking 'different kind of story.' That's where Experience Design and content strategy come in.</li><li>Here's the uncomfortable question: how many tourism boards are still making ads for the ads themselves, rather than making culture that happens to market the place?</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#db2777;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Visit Oslo's winter playbook—and yours', 'art-email-14')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Visit Oslo's winter playbook—and yours</div>
+                      <div class="email-body" id="art-email-14">Hey [First Name], saw Visit Oslo just launched a horror Christmas musical as a sequel to their viral anti-ad. It's the same irreverent logic applied to a different problem: winter occupancy. What struck me is that they didn't switch strategies when the season changed—they doubled down on what actually resonates. For [Company], I'm curious: when you face your own low season or engagement cliff, does the instinct shift to 'more reach' or 'different story'? Worth a quick call.</div>
+                    </div>
+
+                    <a href="https://skift.com/2026/11/11/visit-oslo-horror-musical-halfdan-video/" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#db2777;">
+                  <img class="card-img" src="https://i2.ytimg.com/vi/XHUk5dxWiQA/maxresdefault.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Newsonjapan.com<span class="timestamp">2d ago</span></div>
+                    <div class="headline">As Chinese Tourists Dwindle, Kyoto Finds New Opportunities</div>
+                    <div class="summary">China's diplomatic pressure caused a sharp drop in Chinese tourists to Japan, upending the country's tourism economics overnight. While Osaka struggled with lost revenue, Kyoto pivoted successfully by diversifying its visitor base and positioning itself differently—a live case study in how geopolitical shifts force rapid market adaptation.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters because it shows Tourism clients that visitor composition isn't fixed—it can shift violently and fast. Growth & Marketing Ops becomes critical here (audience intelligence, repositioning for new market segments), but Brand & Creative also surfaces: how do you rebrand a destination when your primary audience vanishes? Kyoto's move signals that destination marketing strategies built on a single source market are fragile.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>What's your business model if your top visitor source dries up overnight? Most destinations don't have a Plan B, and that's worth thinking about now.</li><li>Kyoto's move suggests there's real work in audience segmentation and micro-positioning—different neighborhoods or experiences for different visitors. That's a Growth & Marketing Ops play, but it starts with understanding who's actually coming and why.</li><li>This raises a bigger question: are you building a tourism brand around a demographic or around an actual value proposition? Because one survives geopolitical shifts, and one doesn't.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#db2777;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Kyoto's win when Chinese tourists stopped coming', 'art-email-15')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Kyoto's win when Chinese tourists stopped coming</div>
+                      <div class="email-body" id="art-email-15">Hi [First Name],
+
+Saw the piece on how Kyoto adapted when Chinese visitor numbers tanked—while Osaka is still scrambling. What struck me is that Kyoto didn't just fill the gap; they repositioned entirely. It's a sharp reminder that destination strategies built on a single source market have an expiration date.
+
+For [Company], I'm curious whether you've mapped what happens to revenue and positioning if your visitor mix shifts. Most places haven't—they're betting it won't. But Kyoto just proved the ones with flexibility win.
+
+Worth a quick conversation?</div>
+                    </div>
+
+                    <a href="https://newsonjapan.com/article/151377.php" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div></div>
+        </section>
+        <section id="fintech" style="--accent:#7c3aed;">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-num">05</span>Fintech
+            </div>
+            <div class="section-meta">4 articles this week</div>
+          </div>
+          <div class="grid">
+                <div class="card" style="--accent:#7c3aed;">
+                  <img class="card-img" src="https://www.entrepreneur.com/wp-content/uploads/sites/2/2026/11/building-startups-1126_g2231951906.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Entrepreneur<span class="timestamp">5d ago</span></div>
+                    <div class="headline">I Looked Beyond Silicon Valley and Found a New Playbook For Building Startups</div>
+                    <div class="summary">The article explores how startup founders outside major tech hubs build differently—designing for international markets from day one, solving for payments complexity early, and moving faster with constraints. It's a playbook piece on founding strategy that has direct implications for how Fintech startups approach product, go-to-market, and scaling.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for Fintech clients who are either building cross-border products or competing against leaner international competitors. Growth & Marketing Ops and Software & Technology are most relevant here—the article signals that Fintech founders outside Silicon Valley are solving real problems (payments, localization, compliance) that require both product strategy and go-to-market discipline. If your Fintech client isn't thinking internationally from day one, they're leaving runway on the table.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>Payments infrastructure as a competitive advantage, not a checkbox—the article hints that founders designing for global markets from day one treat payments as core product strategy, not a backend detail most US-first startups defer.</li><li>There's a hidden design systems and architecture question here: Fintech products built for a single market often need expensive rewiring for international expansion. Worth asking if your tech stack and experience design actually support the markets you'll need tomorrow.</li><li>Constraint breeds speed. If the article's real insight is that smaller ecosystems move faster, what would your Fintech product look like if you designed it like you had 18 months of runway instead of 36?</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#7c3aed;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'What Fintech founders outside SV are building differently', 'art-email-16')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: What Fintech founders outside SV are building differently</div>
+                      <div class="email-body" id="art-email-16">Hey [First Name],
+
+Read a piece this morning about how startup founders in small markets design for international from day one because they have to—payments infrastructure, localization, compliance all baked in early rather than bolted on later.
+
+Made me think about [Company]. Most Fintech founders we talk to treat international as a phase two problem. But if the constraint-breeds-speed thesis holds, the ones designing their product and go-to-market for global from the jump might move faster and cheaper than the domestic-first approach.
+
+Worth a coffee to explore whether your roadmap is built for where you actually need to be in 24 months?</div>
+                    </div>
+
+                    <a href="https://www.entrepreneur.com/business-news/i-looked-beyond-silicon-valley-found-new-playbook-building-startups" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#7c3aed;">
+                  <img class="card-img" src="https://i.insider.com/6af26b30eaa5e46dca22892e?width=1200&format=jpeg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Business Insider<span class="timestamp">6d ago</span></div>
+                    <div class="headline">This startup says AI agents suffer from 'amnesia.' It raised $35 million to solve that with this pitch deck.</div>
+                    <div class="summary">Graphon raised $35M to solve a critical problem with AI agents: they forget context and lose information over time. The startup built software that lets agents store, retrieve, and reason over historical data—essentially giving AI memory that persists across interactions.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for Fintech because memory and context are non-negotiable in financial systems—regulatory compliance, transaction history, customer KYC data all depend on reliable information retrieval. Our Software & Technology team should be watching how these architectures handle data integrity and security, while Experience Design needs to understand how persistent AI memory changes what's possible in customer-facing applications.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The irony is that financial services have been solving this problem manually for decades through databases and audit trails—but now that Fintech is building AI agents to handle customer interactions and risk assessment, the whole question of 'how does an AI remember what it learned about you' becomes a product and regulatory problem simultaneously.</li><li>If you're building an AI-driven lending platform or compliance tool, the architecture Graphon is describing directly affects your design system—how agents surface previous customer context, how they maintain audit trails, what happens when two agents need to agree on what they 'know' about a transaction.</li><li>The bigger play: in five years, Fintech companies won't compete on features—they'll compete on whether their AI agents can actually be trusted with institutional memory. That's not a tech problem anymore. That's a brand problem.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#7c3aed;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'AI agents and institutional memory in Fintech', 'art-email-17')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: AI agents and institutional memory in Fintech</div>
+                      <div class="email-body" id="art-email-17">Hey [First Name],
+
+Saw Graphon just raised $35M to solve AI memory problems—letting agents store and retrieve context over time instead of starting fresh each interaction. It got me thinking about how this plays out in Fintech specifically. Right now, banks and lenders are rushing to deploy AI agents, but most of them are treating each customer conversation like it happens in a vacuum. That's a massive missed opportunity, and frankly, a compliance liability.
+
+The question we're asking ourselves: how does persistent AI memory change the trust equation between a Fintech and its customers? And more importantly, how does it reshape your product design and brand story?
+
+Would be curious to grab coffee and talk through where you're headed with AI agents—and whether this is on your radar.</div>
+                    </div>
+
+                    <a href="https://www.businessinsider.com/graphon-pitch-deck-funding-ai-agents-amnesia-2026-10#article" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#7c3aed;">
+                  <img class="card-img" src="https://img.etimg.com/thumb/msid-135805036,width-1200,height-900,imgsize-18866,overlay-etmarkets/articleshow.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">The Times of India<span class="timestamp">3d ago</span></div>
+                    <div class="headline">Razorpay moves closer to public market debut as Sebi gives green signal to IPO</div>
+                    <div class="summary">Razorpay has cleared Sebi's IPO approval hurdle and is targeting a 2027 public listing with a potential Rs 5,500-6,500 crore fundraising. This marks a major milestone for India's fintech sector and signals that high-growth, pre-profitable fintechs are moving toward public markets maturity.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters because Razorpay's IPO path will force a brand repositioning — moving from growth-stage narrative to public-company credibility and institutional confidence. Both Brand & Creative and Growth & Marketing Ops become critical here: the brand story needs to shift, and the market narrative has to reach new audiences (institutional investors, retail, regulators) with different messaging and proof points.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>Razorpay's IPO timing is interesting — they're not rushing. That 2027 window suggests they're buying time to prove unit economics and profitability, which means their brand and market story have to do real work between now and then.</li><li>The valuation conversation (5,500-6,500 crores) is going to be won or lost on narrative clarity. How do they position themselves against global payment players? That's a Brand & Creative problem disguised as a finance problem.</li><li>Here's the uncomfortable question: how many Indian fintechs are actually ready for the public markets scrutiny on margins, compliance, and competitive moat? The ones that are will be the ones with clarity on what they actually are.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#7c3aed;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Razorpay's IPO path and your brand story', 'art-email-18')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Razorpay's IPO path and your brand story</div>
+                      <div class="email-body" id="art-email-18">Hi [First Name], Razorpay just cleared Sebi's IPO gate with a 2027 target. What struck me is the timeline — they're not rushing. That gap between approval and listing is where brand positioning either gets built or breaks down, especially when you're talking to institutional investors who think very differently than your current user base. How are you thinking about your narrative if or when you're heading toward public markets?</div>
+                    </div>
+
+                    <a href="https://economictimes.indiatimes.com/markets/ipos/fpos/razorpay-moves-closer-to-public-market-debut-as-sebi-gives-green-signal-to-ipo/articleshow/135804850.cms" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#7c3aed;">
+                  <img class="card-img" src="https://npr.brightspotcdn.com/dims3/default/strip/false/crop/7310x4112+0+381/resize/1400/quality/85/format/webp/?url=http%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2F4a%2Fc2%2Fa04252c842ad9112c89b305097bf%2Fap26310862051093.jpg" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">NPR<span class="timestamp">Nov 09</span></div>
+                    <div class="headline">How a bank collapse left millions in limbo and toppled Paraguay's president</div>
+                    <div class="summary">Ueno Bank's sudden collapse in Paraguay locked millions out of their money and triggered a presidential downfall, exposing how deeply financial infrastructure is entangled with political power. It's a stark reminder that when fintech or digital banking systems fail—whether by design, negligence, or corruption—the damage extends far beyond balance sheets into social and political upheaval.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for fintech clients building trust in emerging markets or working through regulatory uncertainty. Brand & Creative becomes critical here: how do you rebuild credibility after a system failure of this scale? But Software & Technology and Growth & Marketing Ops are equally exposed—it surfaces hard questions about resilience, transparency, and how fintech products communicate security when entire national banking systems can collapse overnight.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>What's your actual plan if your platform goes down for 48 hours? Not the technical recovery—the brand recovery. Because Paraguay just showed us that silence and opacity kill faster than the actual failure.</li><li>If you're operating across multiple markets, especially in regions with weaker regulatory oversight, your brand messaging around security and stability is doing way more work than you probably realize right now.</li><li>This is the moment to ask: are we building our brand story around 'we're just like the incumbents' or 'we're fundamentally different'? Because if something goes wrong, that narrative either protects you or condemns you.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#7c3aed;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'What happens when your bank just stops working', 'art-email-19')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: What happens when your bank just stops working</div>
+                      <div class="email-body" id="art-email-19">Hey [First Name], I read about Ueno Bank's collapse in Paraguay this morning—millions locked out, president toppled, the whole thing. It got me thinking about your platform's brand positioning around trust and reliability. The interesting part isn't the technical failure; it's how fast narrative matters when systems break. Have you stress-tested your brand story against something like this? Worth a conversation.</div>
+                    </div>
+
+                    <a href="https://www.npr.org/2026/11/09/nx-s1-6034066/paraguay-president-pena-ueno" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div></div>
+        </section>
+        <section id="artificial-intelligence" style="--accent:#0891b2;">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="section-num">06</span>Artificial Intelligence
+            </div>
+            <div class="section-meta">4 articles this week</div>
+          </div>
+          <div class="grid">
+                <div class="card" style="--accent:#0891b2;">
+                  <img class="card-img" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/55145037587_ac59503045_k.jpg?quality=90&strip=all&crop=0%2C10.723395278369%2C100%2C78.553209443262&w=1200" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">The Verge<span class="timestamp">4d ago</span></div>
+                    <div class="headline">More game developers are using generative AI than they did last year</div>
+                    <div class="summary">Game developers have nearly tripled their adoption of generative AI tools in a single year—40% now use them as part of their job, up from just 3% previously. This signals a dramatic shift in how creative work gets done in one of the most competitive entertainment industries, with real implications for tooling, skill development, and production timelines.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for AI companies building tools in creative spaces. It shows real market adoption is accelerating, which means our clients need to get serious about positioning, messaging, and demonstrating value to this skeptical audience fast. Experience Design and Growth & Marketing Ops are the plays here—these developers need clear narratives about what AI actually solves for them (not just hype), and they need to see proof that their peers are winning with these tools.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The jump from 3% to 40% in a year is wild, but honestly the more interesting question is whether that growth stays sustainable or hits a wall. What's the difference between early adopters and the 60% still sitting out?</li><li>If your product is in that creative AI space, you're probably missing a real opportunity to own the narrative with game developers specifically—there's a ton of noise about AI being a threat to artists, but that's not what this data says.</li><li>This adoption curve is probably a preview of what happens in other creative industries. The question your business should be asking: are you positioning for a world where your users expect AI to be built in, or are you still selling it as a feature?</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#0891b2;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Game devs are already using generative AI', 'art-email-20')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Game devs are already using generative AI</div>
+                      <div class="email-body" id="art-email-20">Hi [First Name],
+
+Saw the GDC survey hit—40% of game developers are now using generative AI in their workflows, up from basically nothing a year ago. That's not early adopter territory anymore. That's adoption.
+
+The obvious question is whether your positioning and messaging is actually meeting that reality, or if you're still speaking to skeptics who don't exist. For a lot of AI tools in creative spaces, there's a real gap between what developers actually need and what companies are telling them they should want.
+
+Would be curious to grab 15 minutes and talk about how you're thinking about reaching this audience right now—especially as that growth curve keeps climbing.</div>
+                    </div>
+
+                    <a href="https://www.theverge.com/games/1032085/gdc-festival-of-gaming-annual-survey-ai-layoffs" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#0891b2;">
+                  <div class="card-img-accent" style="background:#0891b2;"></div>
+                  <div class="card-body">
+                    <div class="source">The Verge<span class="timestamp">6d ago</span></div>
+                    <div class="headline">The indie game community is in disarray over AI and Big Walk</div>
+                    <div class="summary">The indie game community is fracturing over generative AI use, with IGF jurors pledging to reject any games using it, while developers are caught defending their workflows. This signals a broader creative industry reckoning with AI that extends far beyond gaming.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for AI companies because it shows how fast cultural resistance to AI tools can mobilize — and how quickly that resistance gets weaponized in creative fields. Brand & Creative is the immediate play: AI companies need to narrativize their tools differently for creative audiences, or they'll get positioned as the enemy of human creativity. Growth & Marketing Ops also surfaces here, since messaging strategy just got a lot harder when your audience is actively organizing against the category.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>The indie game community just showed us that 'we use AI' is becoming a liability in creative industries, not a selling point. That's a messaging problem, not a technology problem.</li><li>If you're building AI for creatives, you might need to rethink how you talk about it—or whether you talk about it at all. What does your positioning look like when the audience has decided the tool is illegitimate?</li><li>This isn't going away. Creative industries are going to keep organizing around AI use. The companies that figure out how to work *with* that resistance instead of against it will own the next phase.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#0891b2;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'The indie game revolt isn't about your tech', 'art-email-21')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: The indie game revolt isn't about your tech</div>
+                      <div class="email-body" id="art-email-21">Hey [First Name],
+
+You probably saw the IGF jurors saying they won't vote for games using generative AI. What's interesting isn't the boycott itself—it's how fast creative communities can organize against AI tools when they feel threatened. The indie game world just created a cultural liability around 'we use AI' that your company might be inheriting whether you built it that way or not.
+
+If you're in the AI space at all, this is worth thinking through: What does your positioning look like when creative audiences have already decided the category is suspect? Worth a coffee to talk through it.
+
+Free Thursday if you want.</div>
+                    </div>
+
+                    <a href="https://www.theverge.com/games/1030994/big-walk-independent-games-festival-igf-ai" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#0891b2;">
+                  <img class="card-img" src="https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/PS-Remove-No-Logo-2.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">The Verge<span class="timestamp">6d ago</span></div>
+                    <div class="headline">Photoshop, Lightroom, and Premiere are making it easier to remove things</div>
+                    <div class="summary">Adobe announced new AI-powered features across Photoshop, Lightroom, and Premiere that automate object removal and speed up creative workflows. The expansion of Firefly into these flagship apps signals that generative AI is moving from novelty to essential tool in professional creative software.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for AI clients building creative tools or competing in this space — it shows how fast the bar is rising for what users expect from AI features. Experience Design and Software & Technology are the plays here: clients need to think hard about whether their AI is genuinely solving friction or just adding options, and whether their product roadmap can keep pace with Adobe's velocity.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>Adobe's doing the unsexy work — not building flashy new features, but making existing workflows faster and simpler. That's how AI wins in creative tools: not with novelty, with time back in people's days.</li><li>If you're building AI for creatives, this is a wake-up call about what 'good enough' looks like now. We should talk about whether your product strategy accounts for this pace of change.</li><li>Here's the uncomfortable question: are you building something creatives will choose, or something they'll tolerate because it's cheaper or faster? Adobe's forcing that conversation whether you're ready or not.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#0891b2;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'Adobe just made creative AI table stakes', 'art-email-22')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: Adobe just made creative AI table stakes</div>
+                      <div class="email-body" id="art-email-22">Hey [First Name] — Adobe shipped object removal across their whole suite this week. It's the kind of boring, practical AI that actually changes how people work. Which got me thinking about [Company]: as generative AI becomes standard in creative tools, what's the gap between what you're building and what your users will expect six months from now? Worth a quick call to map that out.</div>
+                    </div>
+
+                    <a href="https://www.theverge.com/tech/1030653/adobe-max-2026-photoshop-premiere-removal-updates" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div>
+                <div class="card" style="--accent:#0891b2;">
+                  <img class="card-img" src="https://kotaku.com/app/uploads/2026/07/big_walk_house_house-1200x675.png" alt="" onerror="this.style.display='none'">
+                  <div class="card-body">
+                    <div class="source">Kotaku<span class="timestamp">6d ago</span></div>
+                    <div class="headline">House House Confirms ‘Under 0.1 Percent Of Big Walk’s Code’ Was Written Using AI Following IGF Controversy</div>
+                    <div class="summary">Game developer House House disclosed they used LLMs for under 0.1% of their code on the indie hit Big Walk, then apologized to AI critics after controversy. It's a rare moment where a creator openly acknowledges AI use, then walks it back—signaling how fraught the AI adoption conversation has become even in creative industries.</div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Why it matters</div>
+                      <div class="meta-text">This matters for AI companies positioning themselves to creative and tech audiences. Brand & Creative is the obvious play here—House House's apology reveals how quickly AI adoption can become a brand liability if not framed carefully. But it also exposes a deeper strategy gap: AI tool companies aren't equipping their users with the messaging and positioning to talk about AI use without triggering backlash.</div>
+                    </div>
+
+                    <div class="meta-block">
+                      <div class="meta-label">Talking points</div>
+                      <ul class="talking-points"><li>Even 0.1% of AI use is enough to trigger a brand crisis in certain audiences right now. That's a positioning problem, not a technology problem—and it suggests a lot of AI companies are shipping products without thinking about how their customers actually talk about using them.</li><li>House House's apology-then-clarification pattern is becoming a template. If you're building AI tools or services, you need a clear narrative ready before adoption questions come up—not after. That's Brand & Creative work, and it's missing from most AI go-to-market strategies.</li><li>The real question: does the gaming industry's skepticism about AI use signal where other creative industries are headed? Because if so, AI companies selling into design, marketing, or content workflows are going to need bulletproof positioning and messaging frameworks before their customers face the same pressure.</li></ul>
+                    </div>
+
+                    
+                    <div class="email-block" style="--accent:#0891b2;">
+                      <div class="email-block-header">
+                        <div class="meta-label" style="color:var(--accent);">Outreach draft</div>
+                        <button class="copy-email-btn" onclick="copyEmail(this, 'When admitting AI use becomes a liability', 'art-email-23')">Copy</button>
+                      </div>
+                      <div class="email-subject">Subject: When admitting AI use becomes a liability</div>
+                      <div class="email-body" id="art-email-23">Hey [First Name]—saw the House House piece and it got me thinking about your positioning. They used LLMs for less than a tenth of a percent of their code, then felt compelled to apologize. It's a small moment, but it signals something bigger: creators and companies using AI tools haven't got clear language for talking about it yet, so they default to defensive.
+
+If your product or service sits anywhere in the AI space—especially if you're selling into creative workflows—your customers are going to face this same pressure. Have you thought through how your positioning and messaging can help them own AI adoption rather than apologize for it?
+
+Would be curious to grab 20 minutes and explore whether there's a Brand & Creative angle worth pursuing here.</div>
+                    </div>
+
+                    <a href="https://kotaku.com/house-igf-awards-big-walk-gen-ai-llm-untitled-goose-game-2000755488" target="_blank" class="read-more">
+                      Read full article <span class="arrow">→</span>
+                    </a>
+                  </div>
+                </div></div>
+        </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-left">
+    <div class="footer-logo">Matic Digital</div>
+    <div class="footer-divider"></div>
+    <div class="footer-tagline">Weekly Industry Intelligence</div>
+  </div>
+  <div class="footer-meta">Week of November 16, 2026 · Internal Use Only</div>
+</footer>
+
+<script>
+  function copyURLs(btn) {
+    const urls = ["https://www.naturalnews.com/2026-11-09-epa-cancellation-solar-project-draws-legal-challenge.html", "https://www.bgr.com/2311832/tesla-batteries-who-makes-them-where-are-they-produced/", "https://www.theatlantic.com/science/2026/11/electric-vehicle-battery-reuse/689326/?utm_source=feed", "https://newatlas.com/automotive/byd-solar-robot-flash-charging-station-abu-dhabi/", "https://www.dazeddigital.com/beauty/article/71331/1/latest-wellness-flex-low-screen-time-industry-apps-brick-brainstacking?utm_source=Link&utm_medium=Link&utm_campaign=RSSFeed&utm_term=the-wellness-industry-wants-to-sell-you-your-attention-back", "https://www.naturalnews.com/2026-11-09-ai-fraud-ring-ceo-steal-hospitals.html", "https://www.nextgov.com/digital-government/2026/11/democratic-congress-likely-scrutinize-medicaid-work-requirements-medicare-ai-test/417157/", "https://reason.com/2026/11/09/break-up-the-real-medical-cartel/", "http://digiday.com/media-buying/ai-is-turning-ad-tech-into-a-fight-for-the-brain-behind-the-buy/", "https://www.searchenginejournal.com/jon-miller-ai-marketing-automation/596446/", "http://deadline.com/2026/11/itv-cutting-budget-weak-advertising-market-q3-results-1237220058/", "http://digiday.com/media-buying/ad-tech-briefing-amazons-auction-trial-puts-agentic-advertisings-trust-problem-in-focus/", "https://skift.com/2026/11/09/can-venezuela-build-a-different-kind-of-high-end-tourism/", "https://www.abc.net.au/news/2026-11-11/qantas-layoffs-tourism-ai/107368252", "https://skift.com/2026/11/11/visit-oslo-horror-musical-halfdan-video/", "https://newsonjapan.com/article/151377.php", "https://www.entrepreneur.com/business-news/i-looked-beyond-silicon-valley-found-new-playbook-building-startups", "https://www.businessinsider.com/graphon-pitch-deck-funding-ai-agents-amnesia-2026-10#article", "https://economictimes.indiatimes.com/markets/ipos/fpos/razorpay-moves-closer-to-public-market-debut-as-sebi-gives-green-signal-to-ipo/articleshow/135804850.cms", "https://www.npr.org/2026/11/09/nx-s1-6034066/paraguay-president-pena-ueno", "https://www.theverge.com/games/1032085/gdc-festival-of-gaming-annual-survey-ai-layoffs", "https://www.theverge.com/games/1030994/big-walk-independent-games-festival-igf-ai", "https://www.theverge.com/tech/1030653/adobe-max-2026-photoshop-premiere-removal-updates", "https://kotaku.com/house-igf-awards-big-walk-gen-ai-llm-untitled-goose-game-2000755488"];
+    navigator.clipboard.writeText(urls.join("\n")).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = "✓ Copied";
+      setTimeout(() => btn.textContent = orig, 2500);
+    });
+  }
+  function copyEmail(btn, subject, bodyId) {
+    const body = document.getElementById(bodyId).textContent;
+    const full = "Subject: " + subject + "\n\n" + body;
+    navigator.clipboard.writeText(full).then(() => {
+      btn.textContent = "✓ Copied";
+      setTimeout(() => btn.textContent = "Copy", 2000);
+    });
+  }
+</script>
+</body>
+</html>
